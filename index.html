@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        body { 
+            font-family: system-ui, -apple-system, sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 2rem; 
+        }
+        header { 
+            border-bottom: 2px solid #eee; 
+            padding-bottom: 1rem; 
+            margin-bottom: 2rem; 
+        }
+        section { 
+            margin-bottom: 2.5rem; 
+        }
+        h1, h2, h3 { 
+            color: #111; 
+        }
+        .project-card { 
+            border: 1px solid #ddd; 
+            padding: 1.5rem; 
+            margin-bottom: 1rem; 
+            border-radius: 8px;
+            transition: box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .tech-stack { 
+            font-size: 0.9rem; 
+            color: #555; 
+            font-weight: 600; 
+        }
+        a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Your Name</h1>
+        <p>Industrial Engineer | Software Developer | Researcher</p>
+        <p><a href="https://github.com/yourusername">GitHub</a> | <a href="mailto:your.email@example.com">Email</a></p>
+    </header>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>A brief introduction about your professional journey, blending your industrial engineering research with practical software development and data analysis.</p>
+    </section>
+
+    <section id="education">
+        <h2>Education</h2>
+        <ul>
+            <li><strong>PhD in Industrial Engineering</strong> - [University Name]</li>
+            <li><strong>Final Year Project</strong> - [Brief description of the project focus and outcomes]</li>
+        </ul>
+    </section>
+
+    <section id="experience">
+        <h2>Professional Experience</h2>
+        <ul>
+            <li><strong>Twenty Degrees</strong> - [Role / Dates]</li>
+            <li><strong>Matogen Applied Insights</strong> - [Role / Dates]</li>
+            <li><strong>Mventech</strong> - [Role / Dates]</li>
+        </ul>
+    </section>
+
+    <section id="projects">
+        <h2>Featured Projects</h2>
+        
+        <div class="project-card">
+            <h3>scenario-planner</h3>
+            <p>Brief description of what the scenario planner does, the specific problems it solves, and its core features.</p>
+            <p class="tech-stack">Tech Stack: Python, [Add other technologies]</p>
+            <a href="https://github.com/yourusername/scenario-planner">View Repository</a>
+        </div>
+
+        <div class="project-card">
+            <h3>flask-api</h3>
+            <p>A RESTful API built to handle [specific function]. Includes documentation on endpoints and integration workflows.</p>
+            <p class="tech-stack">Tech Stack: Python, Flask, [Add other technologies]</p>
+            <a href="https://github.com/yourusername/flask-api">View Repository</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Your Name. Hosted on GitHub Pages.</p>
+    </footer>
+</body>
+</html>
