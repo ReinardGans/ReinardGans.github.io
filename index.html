@@ -3,100 +3,367 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>Reinard Ganzevoort — Data Scientist & Operations Researcher</title>
+    <meta name="description" content="Reinard Ganzevoort — PhD (Industrial Engineering), Operations Research. Data Scientist specialising in forecasting, optimisation and data science.">
     <style>
-        body { 
-            font-family: system-ui, -apple-system, sans-serif; 
-            line-height: 1.6; 
-            color: #333; 
-            max-width: 800px; 
-            margin: 0 auto; 
-            padding: 2rem; 
+        :root {
+            --accent: #5b8fb9;
+            --accent-dark: #3d6a94;
+            --navy: #2d3e50;
+            --text: #444;
+            --muted: #6b7785;
+            --bg: #ffffff;
+            --bg-soft: #f4f7fa;
+            --border: #e3e9ef;
         }
-        header { 
-            border-bottom: 2px solid #eee; 
-            padding-bottom: 1rem; 
-            margin-bottom: 2rem; 
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.65;
+            color: var(--text);
+            margin: 0;
+            background: var(--bg);
         }
-        section { 
-            margin-bottom: 2.5rem; 
+        a { color: var(--accent-dark); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* ---- Header / Hero ---- */
+        .hero {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: #fff;
+            padding: 3rem 1.5rem;
         }
-        h1, h2, h3 { 
-            color: #111; 
+        .hero-inner {
+            max-width: 880px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
         }
-        .project-card { 
-            border: 1px solid #ddd; 
-            padding: 1.5rem; 
-            margin-bottom: 1rem; 
-            border-radius: 8px;
-            transition: box-shadow 0.3s ease;
+        .hero img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255,255,255,0.85);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+            flex-shrink: 0;
         }
-        .project-card:hover {
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        .hero h1 {
+            margin: 0 0 0.25rem;
+            font-size: 2.3rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
         }
-        .tech-stack { 
-            font-size: 0.9rem; 
-            color: #555; 
-            font-weight: 600; 
+        .hero .tagline {
+            margin: 0 0 1rem;
+            font-size: 1.1rem;
+            font-weight: 300;
+            opacity: 0.95;
         }
-        a {
-            color: #0366d6;
-            text-decoration: none;
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.25rem;
+            font-size: 0.92rem;
         }
-        a:hover {
-            text-decoration: underline;
+        .contact-bar span, .contact-bar a { color: #fff; opacity: 0.95; }
+        .contact-bar a:hover { opacity: 1; }
+
+        /* ---- Layout ---- */
+        main {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+        section { margin-bottom: 3rem; }
+        h2 {
+            color: var(--navy);
+            font-size: 1.5rem;
+            margin: 0 0 1.25rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+        .lead { font-size: 1.05rem; color: var(--text); }
+
+        /* ---- Timeline entries ---- */
+        .entry {
+            position: relative;
+            padding: 0 0 1.5rem 1.5rem;
+            border-left: 2px solid var(--border);
+        }
+        .entry:last-child { padding-bottom: 0; }
+        .entry::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        .entry-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+        }
+        .entry h3 {
+            margin: 0;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        .entry .org { font-style: italic; color: var(--muted); font-size: 0.95rem; }
+        .entry .date {
+            font-size: 0.85rem;
+            color: var(--muted);
+            white-space: nowrap;
+            font-weight: 600;
+        }
+        .entry p { margin: 0.5rem 0 0; font-size: 0.96rem; }
+
+        /* ---- Skills & hobbies chips ---- */
+        .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .chip {
+            background: var(--bg-soft);
+            border: 1px solid var(--border);
+            color: var(--navy);
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+        }
+
+        /* ---- Mandate callout ---- */
+        .mandate {
+            background: var(--bg-soft);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem 1.75rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 1.02rem;
+            color: var(--navy);
+        }
+
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+
+        footer {
+            background: var(--navy);
+            color: #cdd6df;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.88rem;
+        }
+        footer a { color: #fff; }
+
+        @media (max-width: 640px) {
+            .hero-inner { flex-direction: column; text-align: center; }
+            .contact-bar { justify-content: center; }
+            .two-col { grid-template-columns: 1fr; gap: 0; }
         }
     </style>
 </head>
 <body>
-    <header>
-        <h1>Your Name</h1>
-        <p>Industrial Engineer | Software Developer | Researcher</p>
-        <p><a href="https://github.com/yourusername">GitHub</a> | <a href="mailto:your.email@example.com">Email</a></p>
+    <header class="hero">
+        <div class="hero-inner">
+            <img src="HeadshotZoomed.jpg" alt="Reinard Ganzevoort headshot">
+            <div>
+                <h1>Reinard Ganzevoort</h1>
+                <p class="tagline">PhD (Industrial Engineering) &nbsp;|&nbsp; Operations Research</p>
+                <div class="contact-bar">
+                    <a href="mailto:reinardganzevoort@gmail.com">✉ reinardganzevoort@gmail.com</a>
+                    <span>📞 +27 76 152 2488</span>
+                    <span>📍 Gauteng, South Africa</span>
+                    <a href="https://github.com/reinardgans">⚙ GitHub</a>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>A brief introduction about your professional journey, blending your industrial engineering research with practical software development and data analysis.</p>
-    </section>
+    <main>
+        <section id="about">
+            <h2>About Me</h2>
+            <p class="lead">I am a determined, goal-driven professional who values hard work, adaptability, and integrity. I apply practical problem-solving and innovative thinking to extract actionable insights from data. I seek purpose-driven work, contributing to impactful endeavours that serve others and create meaningful change. I thrive in collaborative environments where like-minded people come together to design and implement solutions to complex challenges. I particularly enjoy projects that are value-adding and deliver measurable, quantifiable benefits — ensuring outcomes that make a tangible difference.</p>
+        </section>
 
-    <section id="education">
-        <h2>Education</h2>
-        <ul>
-            <li><strong>PhD in Industrial Engineering</strong> - [University Name]</li>
-            <li><strong>Final Year Project</strong> - [Brief description of the project focus and outcomes]</li>
-        </ul>
-    </section>
+        <section id="experience">
+            <h2>Experience</h2>
 
-    <section id="experience">
-        <h2>Professional Experience</h2>
-        <ul>
-            <li><strong>Twenty Degrees</strong> - [Role / Dates]</li>
-            <li><strong>Matogen Applied Insights</strong> - [Role / Dates]</li>
-            <li><strong>Mventech</strong> - [Role / Dates]</li>
-        </ul>
-    </section>
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>Master Drilling — Data Scientist</h3>
+                    <span class="date">Aug 2024 – Present</span>
+                </div>
+                <span class="org">Stellenbosch</span>
+                <p>At Master Drilling, a publicly listed and globally recognised leader in the mining industry, I specialise in analytics and data science with a strong focus on asset optimisation. My role centres on improving asset utilisation through optimised machine allocations, developing an alerting framework using machine sensor data, and delivering business insights to senior executives to enhance operational efficiency and decision-making.</p>
+            </div>
 
-    <section id="projects">
-        <h2>Featured Projects</h2>
-        
-        <div class="project-card">
-            <h3>scenario-planner</h3>
-            <p>Brief description of what the scenario planner does, the specific problems it solves, and its core features.</p>
-            <p class="tech-stack">Tech Stack: Python, [Add other technologies]</p>
-            <a href="https://github.com/yourusername/scenario-planner">View Repository</a>
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>Twenty Degrees — Data Consultant</h3>
+                    <span class="date">Nov 2023 – Jul 2024</span>
+                </div>
+                <span class="org">Stellenbosch</span>
+                <p>I worked as a data consultant, leveraging my expertise in data engineering and data science to deliver impactful data solutions to clients. I collaborated closely with clients to streamline their data processes, develop web-based tools, and create efficient SQL databases for optimised data storage and retrieval.</p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>Siimplr Consulting — Intern</h3>
+                    <span class="date">Oct 2022 – Feb 2023</span>
+                </div>
+                <span class="org">Stellenbosch</span>
+                <p>I collaborated with clients to develop data science solutions tailored to their needs. My role involved analysing data, implementing predictive models, and providing insights that supported data-driven decision-making.</p>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>PhD, Industrial Engineering</h3>
+                    <span class="date">2020 – 2023</span>
+                </div>
+                <span class="org">Stellenbosch University</span>
+                <p>Specialised in applying time series forecasting models to retail sales data, developing and evaluating scalable forecasting solutions tailored to retail sales patterns. Combined advanced statistical and machine learning methods to support decision-making in retail sales forecasting.</p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>Bachelor of Engineering (Industrial)</h3>
+                    <span class="date">2017 – 2020</span>
+                </div>
+                <span class="org">Stellenbosch University</span>
+                <p>Excelled academically, receiving the Golden Key Award for being in the top 10% of my class. Completed my final-year research project with distinction (84%), underscoring my dedication to research in optimisation, operations research and mathematical modelling.</p>
+            </div>
+        </section>
+
+        <section id="publications">
+            <h2>Publications</h2>
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>A Two-Phase Approach Towards Ranked Forecast-Model Selection</h3>
+                    <span class="date">2023</span>
+                </div>
+                <span class="org">Machine Learning with Applications</span>
+                <p>Published in the Journal of Machine Learning with Applications.</p>
+            </div>
+        </section>
+
+        <section id="leadership">
+            <h2>Leadership Experience</h2>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>Project Supervision</h3>
+                    <span class="date">2023</span>
+                </div>
+                <span class="org">Stellenbosch University</span>
+                <p>Supervised a final-year Industrial Engineering project, “An Image Classification System for Assessing Pesticide Deposition Quality on Leaves,” providing mentorship on image processing techniques and machine learning models.</p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>Project Supervision</h3>
+                    <span class="date">2022</span>
+                </div>
+                <span class="org">Stellenbosch University</span>
+                <p>Guided and supervised a final-year Industrial Engineering project, “A Decision Support System for Evaluating Retail Sales Data,” mentoring students through advanced data analysis techniques and ensuring methodological rigor.</p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>Class Representative</h3>
+                    <span class="date">2019</span>
+                </div>
+                <span class="org">Stellenbosch University</span>
+                <p>As class representative for 120 Industrial Engineering students, I liaised with the department chair on academic matters.</p>
+            </div>
+        </section>
+
+        <section id="courses">
+            <h2>Short Courses</h2>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>Social Entrepreneurship &amp; Business Model Innovation</h3>
+                    <span class="date">2023</span>
+                </div>
+                <span class="org">Copenhagen Business School, Denmark</span>
+                <p>Gained a foundation in developing sustainable business models with social impact, covering strategic approaches to innovation and entrepreneurship's role in creating value-driven business solutions.</p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>Health Economics</h3>
+                    <span class="date">2019</span>
+                </div>
+                <span class="org">Universität Hamburg, Germany</span>
+                <p>An international short course providing a comprehensive understanding of economic principles and analytical methods as applied to healthcare systems.</p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>Global Leadership Course</h3>
+                    <span class="date">2019</span>
+                </div>
+                <span class="org">Stellenbosch University</span>
+                <p>A 10-week intensive course focusing on strategic decision-making, cross-cultural communication, and leading in diverse, dynamic environments.</p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="chips">
+                <span class="chip">Time Series Forecasting</span>
+                <span class="chip">Predictive Modelling</span>
+                <span class="chip">Power BI</span>
+                <span class="chip">Python</span>
+                <span class="chip">R</span>
+                <span class="chip">SQL</span>
+                <span class="chip">PHP</span>
+                <span class="chip">JavaScript</span>
+                <span class="chip">HTML</span>
+                <span class="chip">Machine Learning (Supervised &amp; Unsupervised)</span>
+                <span class="chip">MongoDB</span>
+                <span class="chip">DBeaver</span>
+                <span class="chip">GCP</span>
+                <span class="chip">Azure</span>
+                <span class="chip">Laravel / PHP</span>
+                <span class="chip">Flask</span>
+                <span class="chip">Git</span>
+                <span class="chip">Docker</span>
+                <span class="chip">Jupyter Notebooks</span>
+                <span class="chip">Streamlit</span>
+            </div>
+        </section>
+
+        <div class="two-col">
+            <section id="mandate">
+                <h2>Mandate</h2>
+                <div class="mandate">
+                    To drive innovation and efficiency by bridging the gap between data and decision-making. My mandate is to ensure that every project I contribute to adds measurable value, fosters strategic growth, and promotes a culture of excellence — inspiring and leading through action.
+                </div>
+            </section>
+
+            <section id="hobbies">
+                <h2>Hobbies</h2>
+                <div class="chips">
+                    <span class="chip">⛳ Golf</span>
+                    <span class="chip">🚴 Cycling &amp; Running</span>
+                    <span class="chip">📚 Reading</span>
+                    <span class="chip">🪁 Kite Surfing</span>
+                </div>
+            </section>
         </div>
-
-        <div class="project-card">
-            <h3>flask-api</h3>
-            <p>A RESTful API built to handle [specific function]. Includes documentation on endpoints and integration workflows.</p>
-            <p class="tech-stack">Tech Stack: Python, Flask, [Add other technologies]</p>
-            <a href="https://github.com/yourusername/flask-api">View Repository</a>
-        </div>
-    </section>
+    </main>
 
     <footer>
-        <p>© 2026 Your Name. Hosted on GitHub Pages.</p>
+        <p>© 2026 Reinard Ganzevoort &nbsp;·&nbsp; <a href="mailto:reinardganzevoort@gmail.com">reinardganzevoort@gmail.com</a> &nbsp;·&nbsp; Hosted on GitHub Pages</p>
     </footer>
 </body>
 </html>
