@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publications — Reinard Ganzevoort</title>
+    <meta name="description" content="Research output by Reinard Ganzevoort — a journal article, a conference presentation, and a PhD dissertation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="experience.html">Experience</a>
+                <a href="education.html">Education</a>
+                <a href="publications.html" class="active">Publications</a>
+                <a href="projects.html">Projects</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-head">
+        <div class="page-head-inner">
+            <h1>Publications</h1>
+            <p>Research output and academic writing.</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="publications">
+            <h2>Journal Article</h2>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>A two-phased cluster-based approach towards ranked forecast-model selection</h3>
+                    <span class="date">2023</span>
+                </div>
+                <span class="org">Reinard Ganzevoort &amp; Jan van Vuuren </span>
+                <p>Published in Machine Learning with Applications, 2023.</p>
+
+                <div class="entry-actions">
+                    <div class="pub-actions">
+                        <a class="btn-download" href="article.pdf" download>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+                            Download article (PDF)
+                        </a>
+                    </div>
+
+                    <details class="abstract">
+                        <summary>Show abstract</summary>
+                        <p>
+                            Sales forecasting processes are usually automated to some extent in the
+                            retail sector and practitioners often have limited knowledge pertaining
+                            to the selection of appropriate forecasting methods. In this paper, we
+                            propose a generic two-phased, cluster-based framework capable of assisting
+                            retail forecasting practitioners in the selection of appropriate
+                            forecasting methods for time series of their retail sales data. One phase
+                            of the framework, called the benchmarking phase, involves establishing a
+                            benchmark data set (or updating it if it already exists) which can be
+                            leveraged to inform feature-based forecast model identification and ranking
+                            for different clusters of time series. The computationally efficient
+                            identification of a tailored shortlist of forecast models is thus
+                            facilitated during the other framework phase, called the implementation
+                            phase, for each sales time series presented to it by a retail organisation,
+                            based on the features of the time series presented. The two phases of the
+                            framework may be applied repeatedly in alternating fashion, enlarging the
+                            benchmark data set and improving its representativeness each time after
+                            having applied the implementation phase to the sales time series of a new
+                            retail organisation by re-applying the processes of the benchmarking phase.
+                            One iteration of this alternating application of the two framework phases is
+                            demonstrated and validated in respect of the M5 forecasting competition data
+                            (employed during the benchmarking phase) and a data set of the retail chain
+                            Corporación Favorita (subsequently employed during the implementation phase).
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section id="conference">
+            <h2>Conference Presentation</h2>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>A decision support framework for the selection of appropriate retail sales time series forecasting methods</h3>
+                    <span class="date">2022</span>
+                </div>
+                <span class="org">Reinard Ganzevoort &amp; Jan van Vuuren — Department of Industrial Engineering, Stellenbosch University</span>
+                <p>Presented at the 65th Annual Congress of the South African Mathematical Society (SAMS), Stellenbosch, South Africa, 6–8 December 2022.</p>
+
+                <details class="abstract">
+                    <summary>Show abstract</summary>
+                    <p>
+                        Within a high-turnover retail environment, there is a significant trade-off
+                        between limiting in-store inventory levels and mitigating the risk of
+                        stock-outs. More specifically, retail organisations aim to minimise the
+                        capital tied up in inventory without a loss in service level. Therefore, in
+                        order to better manage inventory, retailers often consider the prediction of
+                        customer behaviour as a main priority. In practice, however, forecasting
+                        processes are automated and practitioners have limited knowledge pertaining
+                        to the selection of appropriate forecasting methods.
+                    </p>
+                    <p>
+                        The primary objective in this presentation is to describe the design of a
+                        generic framework capable of assisting a retail forecasting practitioner in
+                        the selection of an appropriate method for sales forecasting based on the
+                        time series data available. The framework takes as input time series sales
+                        data and facilitates the configuration, transformation and extraction of
+                        valuable information from these sales data in order to classify/categorise
+                        the data set according to a taxonomy of time series data with similar
+                        attributes. Moreover, the framework is employed to evaluate, based on
+                        well-established benchmark data, the difference in forecast quality that
+                        results from the application of various forecasting methods classified as
+                        traditional statistical techniques, machine learning techniques and ensemble
+                        techniques. The framework provides as output a selection of appropriate
+                        forecasting methods for predicting unit sales on different levels of product
+                        aggregation (e.g. SKUs, classes, departments) associated with the input data
+                        set.
+                    </p>
+                    <p>
+                        The framework is verified by applying it to the well-known M5 forecasting
+                        competition data which are publicly available. Furthermore, the best results
+                        obtained during the competition are employed as a benchmark to compare with
+                        the forecasting results generated by applying the framework to the data. To
+                        demonstrate its practical value, the framework is finally validated in the
+                        form of a case study involving real-life retail sales data.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <section id="dissertation">
+            <h2>Dissertation</h2>
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>A decision support framework for the selection of appropriate time series forecasting methods in the retail sector</h3>
+                    <span class="date">2023</span>
+                </div>
+                <span class="org">PhD, Industrial Engineering — Stellenbosch University</span>
+                <p>Doctoral dissertation on applying time series forecasting models to retail sales data, developing and evaluating scalable, feature-based forecasting solutions tailored to retail sales patterns.</p>
+
+                <div class="pub-actions">
+                    <a class="btn-download" href="Ganzevoort_dissertation.pdf" download>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+                        Download dissertation (PDF)
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Reinard Ganzevoort &nbsp;·&nbsp; <a href="mailto:reinardganzevoort@gmail.com">reinardganzevoort@gmail.com</a> &nbsp;·&nbsp; Hosted on GitHub Pages</p>
+    </footer>
+</body>
+</html>
